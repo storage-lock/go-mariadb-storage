@@ -22,3 +22,10 @@ func (x *MariadbStorageOptions) SetConnectionManager(connManager storage.Connect
 	return x
 }
 
+// SetTimeProvider 注入外部时间源。MariadbStorageOptions 内嵌 MysqlStorageOptions，
+// 时间源最终由 MySQL 基类实现使用；传 nil 表示用服务端时间。
+func (x *MariadbStorageOptions) SetTimeProvider(timeProvider storage.TimeProvider) *MariadbStorageOptions {
+	x.MysqlStorageOptions.SetTimeProvider(timeProvider)
+	return x
+}
+
