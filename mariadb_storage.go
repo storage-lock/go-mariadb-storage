@@ -2,6 +2,7 @@ package mariadb_storage
 
 import (
 	"context"
+	"fmt"
 	mysql_storage "github.com/storage-lock/go-mysql-storage"
 	"github.com/storage-lock/go-storage"
 
@@ -44,6 +45,18 @@ const StorageName = "mariadb-storage"
 
 func (x *MariadbStorage) GetName() string {
 	return StorageName
+}
+
+// Health 实现 storage.HealthCheckable。
+//
+// MariaDB 走 MySQL 协议，探活复用 MysqlStorage 的连接池 PingContext。
+// 显式转发一层是为了挡住零值（MysqlStorage 为 nil）的 nil 解引用——
+// 探针请求打挂进程比探针报错严重得多。
+func (x *MariadbStorage) Health(ctx context.Context) error {
+	if x.MysqlStorage == nil {
+		return fmt.Errorf("mariadb storage not initialized (mysql storage is nil), check NewMariadbStorage")
+	}
+	return x.MysqlStorage.Health(ctx)
 }
 
 // Capabilities 声明 MariaDB 存储支持的能力。

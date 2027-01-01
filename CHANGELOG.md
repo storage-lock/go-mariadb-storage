@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- feat: 新增显式 `Health` 转发到内嵌 `MysqlStorage`；依赖升级到 go-sql-based-storage v0.1.6 / go-mysql-storage v0.1.3。
+- test: `health_test.go` 连真实 MariaDB 覆盖健康 / 连接管理器 Shutdown 后 / 零值三条路径（`Close()` 对 SQL 基类是 no-op，必须关连接池才能模拟「库被摘掉」）。
+
 ## v0.1.3
 _发布日期：2026-12-30_
 
